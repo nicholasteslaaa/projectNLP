@@ -108,6 +108,10 @@ def pred(text,menu):
 if __name__ == "__main__":
     import json
     import pandas as pd
+    from gtts import gTTS
+    import pygame
+    import io
+    
     with open("menu_kfc.json", "r", encoding="utf-8") as file:
         data = json.load(file)
     
@@ -117,7 +121,7 @@ if __name__ == "__main__":
 
     # text_input = "siang bang, aku mau mocha float 2 dong, terus ama colonel burger 3 yaaa"
     text_input = "siang bang, aku mau mocha float 3 dong, terus ama colonel burger sama ayam"
-        
+      
     
     selected_menu = pred(text_input,menu)
     menu_qty = get_quantity(text_input)
@@ -138,5 +142,17 @@ if __name__ == "__main__":
                 total+= j["harga"]*qty
     print(pd.DataFrame(selected_menu))
     
-    
     print(f"{total} rupiah")
+    
+    result_text = ", ".join([f"{i["nama menu"]} nya {i["jumlah"]}" for i in selected_menu]) + f", total: {total} rupiah"
+    
+    buf = io.BytesIO()
+    gTTS(result_text, lang="id").write_to_fp(buf)
+    buf.seek(0)
+
+    pygame.mixer.init()
+    pygame.mixer.music.load(buf, "mp3")
+    pygame.mixer.music.play()
+
+    while pygame.mixer.music.get_busy():
+        pygame.time.Clock().tick(10)
