@@ -5,7 +5,11 @@ import pandas as pd
 from Sastrawi.Dictionary.ArrayDictionary import ArrayDictionary
 from Sastrawi.StopWordRemover.StopWordRemover import StopWordRemover
 from Sastrawi.StopWordRemover.StopWordRemoverFactory import StopWordRemoverFactory
-
+import json
+import pandas as pd
+from gtts import gTTS
+import pygame
+import io
 
 factory = StopWordRemoverFactory()
 default_stopwords = factory.get_stop_words()
@@ -37,13 +41,11 @@ def get_quantity(text):
         else:
             current_chunk.append(word)
 
-    # Append any remaining words at the end
     if current_chunk:
         segments.append(" ".join(current_chunk))
 
     print(segments,"<<")
-    # === PROBLEM: nya, ama, dll belum di normalisasi, gunakan LM untuk normalisasi nya
-    
+
     temp = []
     for seg in segments:
         token_input = tokenize(seg)
@@ -105,54 +107,48 @@ def pred(text,menu):
         
     return final
 
-if __name__ == "__main__":
-    import json
-    import pandas as pd
-    from gtts import gTTS
-    import pygame
-    import io
-    
-    with open("menu_kfc.json", "r", encoding="utf-8") as file:
+
+def process_menu(text_input):
+    print(text_input,"<<")
+    with open("indira coffee.json", "r", encoding="utf-8") as file:
         data = json.load(file)
     
     data_menu = data["menu"]
     menu = [i["nama"] for i in data_menu]
     print(menu)
 
-    # text_input = "siang bang, aku mau mocha float 2 dong, terus ama colonel burger 3 yaaa"
-    text_input = "siang bang, aku mau mocha float 3 dong, terus ama colonel burger sama ayam"
-      
-    
+
     selected_menu = pred(text_input,menu)
     menu_qty = get_quantity(text_input)
-    
-    for data in selected_menu:
-        for qty,cand in menu_qty:
-            if cand in data["cand"] or data["cand"] in cand:
-                data["jumlah"] = qty
 
-    
-    total = 0        
-    for i in selected_menu:
-        nama = i["nama menu"]
-        qty = int(i["jumlah"])
-        for j in data_menu:
-            if nama == j["nama"]:
-                i["harga"] = j["harga"] 
-                total+= j["harga"]*qty
-    print(pd.DataFrame(selected_menu))
-    
-    print(f"{total} rupiah")
-    
-    result_text = ", ".join([f"{i["nama menu"]} nya {i["jumlah"]}" for i in selected_menu]) + f", total: {total} rupiah"
-    
-    buf = io.BytesIO()
-    gTTS(result_text, lang="id").write_to_fp(buf)
-    buf.seek(0)
+    if (selected_menu):
+        for data in selected_menu:
+            for qty,cand in menu_qty:
+                if cand in data["cand"] or data["cand"] in cand:
+                    data["jumlah"] = qty
 
-    pygame.mixer.init()
-    pygame.mixer.music.load(buf, "mp3")
-    pygame.mixer.music.play()
+        
+        total = 0        
+        for i in selected_menu:
+            nama = i["nama menu"]
+            qty = int(i["jumlah"])
+            for j in data_menu:
+                if nama == j["nama"]:
+                    i["harga"] = j["harga"] 
+                    total+= j["harga"]*qty
+        print(pd.DataFrame(selected_menu))
+        
+        print(f"{total} rupiah")
+        
+        result_text = ", ".join([f"{i["nama menu"]} nya {i["jumlah"]}" for i in selected_menu]) + f", total: {total} rupiah"
+        
+        buf = io.BytesIO()
+        gTTS(result_text, lang="id").write_to_fp(buf)
+        buf.seek(0)
 
-    while pygame.mixer.music.get_busy():
-        pygame.time.Clock().tick(10)
+        pygame.mixer.init()
+        pygame.mixer.music.load(buf, "mp3")
+        pygame.mixer.music.play()
+
+        while pygame.mixer.music.get_busy():
+            pygame.time.Clock().tick(10)

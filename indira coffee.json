@@ -1,0 +1,268 @@
+{
+  "menu": [
+    {
+      "id": 1,
+      "nama": "Espresso",
+      "kategori": "coffee",
+      "harga": 18000,
+      "isi": "1 shot espresso",
+      "variant": {
+        "SUHU": "hot",
+        "UKURAN": "single"
+      },
+      "alias": ["espresso", "espreso", "kopi espresso"],
+      "asr_noise": ["ekspreso", "ekspresso", "espresoh", "spreso"]
+    },
+    {
+      "id": 2,
+      "nama": "Americano",
+      "kategori": "coffee",
+      "harga": 22000,
+      "isi": "espresso dan air",
+      "variant": {
+        "SUHU": null,
+        "UKURAN": "reguler"
+      },
+      "alias": ["americano", "amerikano", "iced americano", "hot americano"],
+      "asr_noise": ["amerikano", "amerika no", "ameri kano", "americanoh"]
+    },
+    {
+      "id": 3,
+      "nama": "Cappuccino",
+      "kategori": "coffee",
+      "harga": 26000,
+      "isi": "espresso dengan susu dan foam tebal",
+      "variant": {
+        "SUHU": null,
+        "UKURAN": "reguler"
+      },
+      "alias": ["cappuccino", "cappucino", "kapucino", "kapuchino"],
+      "asr_noise": ["kapucino", "kapuchino", "kapu cino", "capucino"]
+    },
+    {
+      "id": 4,
+      "nama": "Macchiato",
+      "kategori": "coffee",
+      "harga": 24000,
+      "isi": "espresso dengan sedikit foam susu",
+      "variant": {
+        "SUHU": null,
+        "UKURAN": "reguler"
+      },
+      "alias": ["macchiato", "machiato", "makiato", "espresso macchiato"],
+      "asr_noise": ["makiato", "machi ato", "maki ato", "maciato"]
+    },
+    {
+      "id": 5,
+      "nama": "Caramel Macchiato",
+      "kategori": "coffee",
+      "harga": 30000,
+      "isi": "espresso, susu, sirup vanila, dan saus karamel",
+      "variant": {
+        "SUHU": null,
+        "UKURAN": "reguler"
+      },
+      "alias": ["caramel macchiato", "karamel makiato", "caramel machiato"],
+      "asr_noise": [
+        "karamel makiato",
+        "caramel makiato",
+        "karamel maciato",
+        "keramel makiato"
+      ]
+    },
+    {
+      "id": 6,
+      "nama": "Caffe Latte",
+      "kategori": "coffee",
+      "harga": 26000,
+      "isi": "espresso dan steamed milk",
+      "variant": {
+        "SUHU": null,
+        "UKURAN": "reguler"
+      },
+      "alias": ["caffe latte", "cafe latte", "latte", "kopi latte"],
+      "asr_noise": ["late", "kafe late", "kafe latte", "latteh"]
+    },
+    {
+      "id": 7,
+      "nama": "Caffe Mocha",
+      "kategori": "coffee",
+      "harga": 29000,
+      "isi": "espresso, coklat, dan susu",
+      "variant": {
+        "SUHU": null,
+        "UKURAN": "reguler"
+      },
+      "alias": ["caffe mocha", "cafe mocha", "mocha", "moka", "mochaccino"],
+      "asr_noise": ["moka", "kafe moka", "mokacino", "mochacino"]
+    },
+    {
+      "id": 8,
+      "nama": "Kopi Susu Gula Aren",
+      "kategori": "coffee",
+      "harga": 22000,
+      "isi": "espresso, susu segar, dan gula aren",
+      "variant": {
+        "SUHU": "ice",
+        "UKURAN": "reguler"
+      },
+      "alias": [
+        "kopi susu gula aren",
+        "kopi gula aren",
+        "es kopi susu",
+        "kopsu gula aren"
+      ],
+      "asr_noise": [
+        "kopi susu gula areng",
+        "kopi gula areng",
+        "kopi susuh gula aren"
+      ]
+    },
+    {
+      "id": 9,
+      "nama": "Flat White",
+      "kategori": "coffee",
+      "harga": 27000,
+      "isi": "double ristretto dengan microfoam susu",
+      "variant": {
+        "SUHU": "hot",
+        "UKURAN": "reguler"
+      },
+      "alias": ["flat white", "flatwhite"],
+      "asr_noise": ["flet white", "flat wait", "flet wait"]
+    },
+    {
+      "id": 10,
+      "nama": "Matcha Latte",
+      "kategori": "non_coffee",
+      "harga": 27000,
+      "isi": "bubuk matcha dan susu",
+      "variant": {
+        "SUHU": null,
+        "UKURAN": "reguler"
+      },
+      "alias": ["matcha latte", "macha latte", "matcha", "green tea latte"],
+      "asr_noise": ["maca late", "macha late", "matca latte", "macah latte"]
+    },
+    {
+      "id": 11,
+      "nama": "Signature Chocolate",
+      "kategori": "non_coffee",
+      "harga": 26000,
+      "isi": "minuman coklat premium dan susu",
+      "variant": {
+        "SUHU": null,
+        "UKURAN": "reguler"
+      },
+      "alias": [
+        "signature chocolate",
+        "chocolate",
+        "coklat",
+        "es coklat",
+        "hot chocolate"
+      ],
+      "asr_noise": ["signatur coklat", "cokelat", "cokolat", "siknatur coklat"]
+    },
+    {
+      "id": 12,
+      "nama": "Red Velvet Latte",
+      "kategori": "non_coffee",
+      "harga": 26000,
+      "isi": "minuman rasa red velvet dan susu",
+      "variant": {
+        "SUHU": null,
+        "UKURAN": "reguler"
+      },
+      "alias": ["red velvet latte", "red velvet", "redvelvet"],
+      "asr_noise": ["ret velvet", "red pelpet", "red felvet", "ret pelpet"]
+    },
+    {
+      "id": 13,
+      "nama": "Lychee Tea",
+      "kategori": "tea",
+      "harga": 20000,
+      "isi": "teh dengan sirup dan buah leci",
+      "variant": {
+        "SUHU": "ice",
+        "UKURAN": "reguler"
+      },
+      "alias": ["lychee tea", "iced lychee tea", "es teh leci", "teh leci"],
+      "asr_noise": ["lici ti", "leci ti", "lyci tea", "laici ti"]
+    },
+    {
+      "id": 14,
+      "nama": "Lemon Tea",
+      "kategori": "tea",
+      "harga": 18000,
+      "isi": "teh dengan perasan lemon",
+      "variant": {
+        "SUHU": null,
+        "UKURAN": "reguler"
+      },
+      "alias": ["lemon tea", "iced lemon tea", "es teh lemon", "teh lemon"],
+      "asr_noise": ["lemon ti", "ais lemon ti"]
+    },
+    {
+      "id": 15,
+      "nama": "Butter Croissant",
+      "kategori": "pastry",
+      "harga": 22000,
+      "isi": "pastry croissant mentega",
+      "variant": {},
+      "alias": ["butter croissant", "croissant", "kroisan"],
+      "asr_noise": ["kroisan", "krosan", "kruasan", "bater kroisan"]
+    },
+    {
+      "id": 16,
+      "nama": "Pain au Chocolat",
+      "kategori": "pastry",
+      "harga": 25000,
+      "isi": "pastry isi coklat",
+      "variant": {},
+      "alias": ["pain au chocolat", "chocolate croissant", "kroisan coklat"],
+      "asr_noise": ["pen o cokolat", "pain o coklat", "pen au coklat"]
+    },
+    {
+      "id": 17,
+      "nama": "Choco Chip Cookie",
+      "kategori": "pastry",
+      "harga": 16000,
+      "isi": "soft cookie coklat chip",
+      "variant": {},
+      "alias": ["choco chip cookie", "cookies", "cookie", "kue kering"],
+      "asr_noise": ["coko cip kuki", "kukis", "kuki"]
+    },
+    {
+      "id": 18,
+      "nama": "French Fries",
+      "kategori": "snack",
+      "harga": 22000,
+      "isi": "kentang goreng",
+      "variant": {
+        "UKURAN": "reguler"
+      },
+      "alias": ["french fries", "kentang goreng", "kentang", "fries"],
+      "asr_noise": ["fren fries", "french fris", "frenc fries", "kentank"]
+    },
+    {
+      "id": 19,
+      "nama": "Mix Platter",
+      "kategori": "snack",
+      "harga": 35000,
+      "isi": "kentang goreng, sosis, dan nugget",
+      "variant": {},
+      "alias": ["mix platter", "platter", "snack platter"],
+      "asr_noise": ["miks plater", "mix pleter", "miks pleter"]
+    },
+    {
+      "id": 20,
+      "nama": "Air Mineral",
+      "kategori": "non_coffee",
+      "harga": 10000,
+      "isi": "air mineral botol",
+      "variant": {},
+      "alias": ["air mineral", "mineral water", "air putih"],
+      "asr_noise": ["air minerel", "aer mineral"]
+    }
+  ]
+}
